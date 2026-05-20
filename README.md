@@ -119,15 +119,18 @@ venv\Scripts\activate
 Mac/Linux:
 
 source venv/bin/activate
+
 3. Install dependencies
 pip install -r requirements.txt
+
 4. Run Ollama (LLM service)
 
 Make sure Ollama is installed and model is pulled:
-
 ollama run phi3
+
 5. Start FastAPI server
 uvicorn app.main:app --reload
+
 6. Open API Documentation (Swagger UI)
 http://127.0.0.1:8000/docs
 
@@ -156,6 +159,7 @@ Expected:
 
 Record stored in SQLite
 Returns record_id + timestamp
+
 2. Test Reconciliation API
 
 Go to:
@@ -168,6 +172,7 @@ ERP comparison
 % difference calculation
 FLAGGED categories (>5%)
 AI-generated summary from Ollama
+
 3. Test RAG Q&A API
 
 Go to:
@@ -196,6 +201,7 @@ Ensure the system is working correctly:
  /summary returns reconciliation + AI summary
  /ask returns grounded answer OR safe fallback
  Swagger UI loads at /docs
+ 
  Ollama model is running (phi3)
 ▶ Run Order (Important)
 ollama run phi3
