@@ -127,3 +127,105 @@ greenpack-epr-service/
 ├── requirements.txt
 ├── README.md
 └── .gitignore
+
+🚀 Setup & How to Run
+1. Clone the repository
+git clone https://github.com/Pycodeblast/greenpack-epr-service.git
+cd greenpack-epr-service
+2. Create virtual environment
+python -m venv venv
+
+Activate:
+
+Windows:
+
+venv\Scripts\activate
+
+Mac/Linux:
+
+source venv/bin/activate
+3. Install dependencies
+pip install -r requirements.txt
+4. Run Ollama (LLM service)
+
+Make sure Ollama is installed and model is pulled:
+
+ollama run phi3
+5. Start FastAPI server
+uvicorn app.main:app --reload
+6. Open API Documentation (Swagger UI)
+http://127.0.0.1:8000/docs
+
+This opens interactive API testing interface.
+
+🧪 How to Test the System
+1. Test Declaration API
+
+Go to:
+
+POST /declaration
+
+Use this JSON:
+
+{
+  "producer_id": "GREENPACK-001",
+  "month": "2026-04",
+  "declared_quantities_kg": {
+    "rigid_plastic": 12000,
+    "flexible_plastic": 8500,
+    "multilayer_plastic": 3200
+  }
+}
+
+Expected:
+
+Record stored in SQLite
+Returns record_id + timestamp
+2. Test Reconciliation API
+
+Go to:
+
+GET /summary/GREENPACK-001/2026-04
+
+Expected output:
+
+ERP comparison
+% difference calculation
+FLAGGED categories (>5%)
+AI-generated summary from Ollama
+3. Test RAG Q&A API
+
+Go to:
+
+POST /ask
+
+Example input:
+
+{
+  "question": "What happens if declarations do not match procurement records?"
+}
+
+Expected:
+
+Answer generated from documents
+Citations returned
+
+If not found:
+
+"I do not know based on the provided documents."
+✅ Verification Checklist
+
+Ensure the system is working correctly:
+
+ /declaration returns record_id
+ /summary returns reconciliation + AI summary
+ /ask returns grounded answer OR safe fallback
+ Swagger UI loads at /docs
+ Ollama model is running (phi3)
+▶ Run Order (Important)
+ollama run phi3
+uvicorn app.main:app --reload
+
+Then open:
+
+http://127.0.0.1:8000/docs
