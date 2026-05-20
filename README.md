@@ -103,31 +103,6 @@ Chosen because:
 Chosen as a lightweight local vector store suitable for small document corpora.
 
 ---
-
-# Project Structure
-
-```text
-greenpack-epr-service/
-│
-├── app/
-│   ├── services/
-│   │   ├── reconciliation.py
-│   │   ├── llm_service.py
-│   │   └── rag_service.py
-│   │
-│   ├── main.py
-│   ├── database.py
-│   ├── schemas.py
-│   └── __init__.py
-│
-├── data/
-│   ├── erp_feed.csv
-│   └── rag_docs/
-│
-├── requirements.txt
-├── README.md
-└── .gitignore
-
 🚀 Setup & How to Run
 1. Clone the repository
 git clone https://github.com/Pycodeblast/greenpack-epr-service.git
@@ -229,3 +204,29 @@ uvicorn app.main:app --reload
 Then open:
 
 http://127.0.0.1:8000/docs
+
+# Project Structure
+
+```text
+greenpack-epr-service/
+│
+├── app/
+│   ├── services/
+│   │   ├── reconciliation.py
+│   │   ├── llm_service.py
+│   │   └── rag_service.py
+│   │
+│   ├── main.py
+│   ├── database.py
+│   ├── schemas.py
+│   └── __init__.py
+│
+├── data/
+│   ├── erp_feed.csv
+│   └── rag_docs/
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+
+
